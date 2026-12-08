@@ -33,3 +33,18 @@ let phoneExists (book: ContactBook) (idBeingEdited: int option) (phone: string) 
         match idBeingEdited with
         | Some editedId -> id <> editedId
         | None -> true)
+
+// Concept: function composition — rules chained with Result.bind, first error wins.
+let validateFields (book: ContactBook) (idBeingEdited: int option)
+    (name: string) (phone: string) (email: string)
+    : Result<string * string * string, string> =
+    validateName name
+    |> Result.bind (fun n ->
+        validatePhone phone
+        |> Result.bind (fun p ->
+            validateEmail email
+            |> Result.bind (fun e ->
+                if phoneExists book idBeingEdited p then
+                    Error "Phone number already in use."
+                else
+                    Ok (n, p, e))))
