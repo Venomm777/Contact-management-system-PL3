@@ -2,3 +2,4 @@
 
 | Member | Branch | Files delivered | Date | Build status |
 |---|---|---|---|---|
+| 1 | feature/domain-setup | Domain.fs, Program.fs (stub), ContactManager.fsproj, .gitignore, README.md, docs/PROJECT_SPEC.md | 2026-12-08 | dotnet build: 0 warnings, 0 errors |
