@@ -18,3 +18,10 @@ let addContact (name: string) (phone: string) (email: string) (book: ContactBook
         let contact: Contact = { Id = nextId book; Name = n; Phone = p; Email = e }
         Ok (Map.add contact.Id contact book)
     | Error msg -> Error msg
+
+// Concept: pattern matching on Option from Map.tryFind — absence becomes an
+// explicit Error branch, and presence returns a new book via Map.remove.
+let deleteContact (id: int) (book: ContactBook) : Result<ContactBook, string> =
+    match Map.tryFind id book with
+    | Some _ -> Ok (Map.remove id book)
+    | None -> Error "Contact not found."
