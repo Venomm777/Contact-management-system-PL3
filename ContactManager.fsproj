@@ -12,6 +12,7 @@
   <ItemGroup>
     <Compile Include="Domain.fs" />
     <Compile Include="Validation.fs" />
+    <Compile Include="ContactOps.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
