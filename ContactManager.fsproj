@@ -11,6 +11,7 @@
        in contract order, before Program.fs. -->
   <ItemGroup>
     <Compile Include="Domain.fs" />
+    <Compile Include="Validation.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 
