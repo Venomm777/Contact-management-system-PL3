@@ -1,4 +1,4 @@
-namespace Team3.ContactManager
+module Domain
 
 /// A single contact. Records give us immutable, named fields for free.
 type Contact = {
@@ -11,6 +11,5 @@ type Contact = {
 /// The whole address book is an immutable Map keyed by contact Id.
 type ContactBook = Map<int, Contact>
 
-module ContactBook =
-    /// The empty book every session starts from.
-    let empty = Map.empty
+/// Concept: immutable empty value — every session starts from this shared constant.
+let emptyBook : ContactBook = Map.empty
