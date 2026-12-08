@@ -17,3 +17,10 @@ let validatePhone (phone: string) : Result<string, string> =
         Ok phone
     else
         Error "Phone must contain only digits and be 7-15 characters long."
+
+// Concept: structural check — minimal email shape via substring tests.
+let validateEmail (email: string) : Result<string, string> =
+    if email.Contains "@" && email.Contains "." then
+        Ok email
+    else
+        Error "Email must contain '@' and '.'."
