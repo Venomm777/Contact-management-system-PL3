@@ -24,3 +24,12 @@ let validateEmail (email: string) : Result<string, string> =
         Ok email
     else
         Error "Email must contain '@' and '.'."
+
+// Concept: immutable lookup — Map.exists scans the book without mutating it.
+let phoneExists (book: ContactBook) (idBeingEdited: int option) (phone: string) : bool =
+    book
+    |> Map.exists (fun id contact ->
+        contact.Phone = phone &&
+        match idBeingEdited with
+        | Some editedId -> id <> editedId
+        | None -> true)
