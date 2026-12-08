@@ -16,3 +16,12 @@ let searchByName (query: string) (book: ContactBook) : Contact list =
         contact.Name.Contains(q, System.StringComparison.OrdinalIgnoreCase))
     |> Map.toList
     |> List.map snd
+
+// Concept: pipeline over an immutable Map — read-only filtering with a
+// substring predicate passed to Map.filter; the book is never modified.
+let searchByPhone (query: string) (book: ContactBook) : Contact list =
+    let q = query.Trim()
+    book
+    |> Map.filter (fun _ contact -> contact.Phone.Contains q)
+    |> Map.toList
+    |> List.map snd
