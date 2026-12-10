@@ -104,5 +104,58 @@ let buildForm () : Form =
                 | None -> MessageBox.Show("Selected contact was not found.") |> ignore
             | _ -> MessageBox.Show("Could not read the selected contact.") |> ignore)
 
+    addButton.Click.Add(fun _ ->
+        match ContactOps.addContact nameInput.Text phoneInput.Text emailInput.Text book with
+        | Ok updatedBook ->
+            book <- updatedBook
+            refresh (book |> Map.toList |> List.map snd)
+        | Error message -> MessageBox.Show(message) |> ignore)
+
+    updateButton.Click.Add(fun _ ->
+        match contactsList.SelectedItems.Count with
+        | 0 -> MessageBox.Show("Select a contact to update.") |> ignore
+        | _ ->
+            match contactsList.SelectedItems.[0].Tag with
+            | :? int as id ->
+                match Update.updateContact id nameInput.Text phoneInput.Text emailInput.Text book with
+                | Ok updatedBook ->
+                    book <- updatedBook
+                    refresh (book |> Map.toList |> List.map snd)
+                | Error message -> MessageBox.Show(message) |> ignore
+            | _ -> MessageBox.Show("Could not read the selected contact.") |> ignore)
+
+    deleteButton.Click.Add(fun _ ->
+        match contactsList.SelectedItems.Count with
+        | 0 -> MessageBox.Show("Select a contact to delete.") |> ignore
+        | _ ->
+            match contactsList.SelectedItems.[0].Tag with
+            | :? int as id ->
+                match MessageBox.Show(
+                    form,
+                    "Delete the selected contact?",
+                    "Confirm deletion",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning) with
+                | DialogResult.Yes ->
+                    match ContactOps.deleteContact id book with
+                    | Ok updatedBook ->
+                        book <- updatedBook
+                        refresh (book |> Map.toList |> List.map snd)
+                    | Error message -> MessageBox.Show(message) |> ignore
+                | DialogResult.No -> ()
+                | _ -> ()
+            | _ -> MessageBox.Show("Could not read the selected contact.") |> ignore)
+
+    searchNameButton.Click.Add(fun _ ->
+        Search.searchByName searchInput.Text book
+        |> refresh)
+
+    searchPhoneButton.Click.Add(fun _ ->
+        Search.searchByPhone searchInput.Text book
+        |> refresh)
+
+    showAllButton.Click.Add(fun _ ->
+        refresh (book |> Map.toList |> List.map snd))
+
     refresh (book |> Map.toList |> List.map snd)
     form
