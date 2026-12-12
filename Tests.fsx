@@ -77,6 +77,18 @@ match validateFields emptyBook None "Ann" "1234567890123456" "a@example.com" wit
 | Error _ -> check "validation rejects a too-long phone" true
 | Ok _ -> check "validation rejects a too-long phone" false
 
+match validateFields emptyBook None "Ann" "1234567" "aexample.com" with
+| Error _ -> check "validation rejects an email without '@'" true
+| Ok _ -> check "validation rejects an email without '@'" false
+
+match validateFields emptyBook None "Ann" "1234567" "a@b" with
+| Error _ -> check "validation rejects an email without '.'" true
+| Ok _ -> check "validation rejects an email without '.'" false
+
+match validateFields emptyBook None "   " "1234567" "a@b.com" with
+| Error _ -> check "validation rejects a whitespace-only name" true
+| Ok _ -> check "validation rejects a whitespace-only name" false
+
 // ---------------- nextId ----------------
 
 checkEqual "nextId starts at 1 for an empty book" 1 (nextId emptyBook)
