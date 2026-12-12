@@ -1,7 +1,10 @@
 module Program
 
-// Placeholder entry point — Member 6 replaces this with the WinForms bootstrap.
-[<EntryPoint; System.STAThread>]
+open System
+open System.Windows.Forms
+
+// Concept: entry point — the impure bootstrap that hands control to the form.
+[<EntryPoint; STAThread>]
 let main _ =
-    printfn "ContactManager placeholder — WinForms entry point comes in Member 6."
+    Application.Run(MainForm.buildForm ())
     0
