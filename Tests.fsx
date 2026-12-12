@@ -126,7 +126,7 @@ checkEqual "searchByName matches a partial name case-insensitively" [ 1 ] (ids (
 checkEqual "searchByName matches an upper-case query" [ 1 ] (ids (searchByName "SMITH" sample))
 checkEqual "searchByName returns every contact for an empty query" [ 1; 2 ] (ids (searchByName "  " sample))
 checkEqual "searchByName returns nothing for an unknown query" [] (ids (searchByName "zzz" sample))
-checkEqual "searchByName orders results by id" [ 1; 2 ] (ids (searchByName "" (Map.add 5 { Id = 5; Name = "Alice Clone"; Phone = "1112223"; Email = "clone@example.com" } sample)))
+checkEqual "searchByName orders results by id" [ 1; 2; 5 ] (ids (searchByName "" (Map.add 5 { Id = 5; Name = "Alice Clone"; Phone = "1112223"; Email = "clone@example.com" } sample)))
 
 // ---------------- searchByPhone ----------------
 
