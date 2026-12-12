@@ -69,6 +69,14 @@ match validateFields sample (Some 1) "Alice Smith" "1234567" "alice@example.com"
         (n = "Alice Smith" && p = "1234567" && e = "alice@example.com")
 | Error _ -> check "validation lets a contact keep its own phone when editing" false
 
+match validateFields sample (Some 2) "Bob Jones" "1234567" "bob@example.com" with
+| Error _ -> check "validation rejects another contact's phone when editing" true
+| Ok _ -> check "validation rejects another contact's phone when editing" false
+
+match validateFields emptyBook None "Ann" "1234567890123456" "a@example.com" with
+| Error _ -> check "validation rejects a too-long phone" true
+| Ok _ -> check "validation rejects a too-long phone" false
+
 // ---------------- nextId ----------------
 
 checkEqual "nextId starts at 1 for an empty book" 1 (nextId emptyBook)
