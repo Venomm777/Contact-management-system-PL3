@@ -70,6 +70,17 @@ It prints `PASS`/`FAIL` for each assertion and exits non-zero if any fail,
 covering validation, `nextId`, add/delete/update, both searches, empty-query
 behaviour and Id ordering.
 
+### Verified results (2026-12-12, .NET SDK 8.0.428)
+
+| Check | Result |
+|---|---|
+| `dotnet build` | Build succeeded — 0 warnings, 0 errors |
+| `dotnet fsi Tests.fsx` | 25 of 25 assertions passed (exit code 0) |
+| `dotnet run` | WinForms window "Contact Management System" launched; closed cleanly |
+
+On a machine where the SDK was installed per-user, the built `.exe` also
+needs `DOTNET_ROOT` pointing at that install (or run it via `dotnet run`).
+
 ## Team
 
 | Member | Part | Branch |
